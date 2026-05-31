@@ -1,0 +1,25 @@
+{% for event in events %}
+<div class="event-card {{ 'lunch-break' if event.id == 'lunch' else '' }}">
+    <div class="time-column">
+        <span class="time">{{ event.time }}</span>
+    </div>
+    <div class="details-column">
+        <div class="event-header">
+            <span class="category tag">{{ event.category }}</span>
+            <h3>{{ event.title }}</h3>
+        </div>
+
+        {% if event.speakers %}
+        <div class="speakers">
+            {% for speaker in event.speakers %}
+            <a href="{{ speaker.linkedin }}" target="_blank" class="speaker">
+                <span class="speaker-name">{{ speaker.first_name }} {{ speaker.last_name }}</span>
+            </a>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <p class="description">{{ event.description }}</p>
+    </div>
+</div>
+{% endfor %}
